@@ -158,16 +158,11 @@ DATASET_CONFIGS = {
               "mean": (0.1918,), "std": (0.3483,),
               "checkpoint_prefix": "kmnist", "num_classes": 10,
               "image_size": 28, "channels": 1},
-    "CIFAR100": {"dataset_class": datasets.CIFAR100,
-              "mean": (0.5071, 0.4867, 0.4408),
-              "std": (0.2675, 0.2565, 0.2761),
-              "checkpoint_prefix": "cifar100", "num_classes": 100,
+    "CIFAR10": {"dataset_class": datasets.CIFAR10,
+              "mean": (0.4914, 0.4822, 0.4465),
+              "std": (0.2470, 0.2435, 0.2616),
+              "checkpoint_prefix": "cifar10", "num_classes": 10,
               "image_size": 32, "channels": 3},
-    "TinyImageNet200": {"dataset_class": None,
-              "mean": (0.4802, 0.4481, 0.3975),
-              "std": (0.2302, 0.2265, 0.2262),
-              "checkpoint_prefix": "tinyimagenet200", "num_classes": 200,
-              "image_size": 64, "channels": 3},
 }
 
 # A new checkpoint filename prevents loading weights learned with the original
@@ -177,6 +172,21 @@ PREPROCESSING_VERSION = 3
 AUDIT_ONLY = os.getenv("AUDIT_ONLY", "0").strip() == "1"
 # Default: prevent training just because a checkpoint is missing.
 EVAL_ONLY = os.getenv("EVAL_ONLY", "1").strip() == "1"
+
+
+def make_stable_device_id():
+    raw = f"{socket.gethostname()}-{platform.system()}-{platform.machine()}-{CPU_MODEL_NAME}"
+    print(f"Generating device ID from: {raw}")
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+DEVICE_UUID = make_stable_device_id()
+DEVICE_SHORT = DEVICE_UUID[:8]
+OUTPUT_ROOT = Path.cwd() / "test_results"
+OUTPUT_ROOT.mkdir(exist_ok=True)
+DEVICE_LOG_DIR = OUTPUT_ROOT / f"{DEVICE_SHORT}"
+DEVICE_LOG_DIR.mkdir(exist_ok=True)
+
+
 SUMMARY_PATH = DEVICE_LOG_DIR / "quantum_classification_metrics_summary.csv"
 
 class TinyImageNetValidation(torch.utils.data.Dataset):
