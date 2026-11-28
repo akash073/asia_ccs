@@ -171,7 +171,7 @@ PREPROCESSING_VERSION = 3
 # Checking the data alone never trains a model or touches a checkpoint.
 AUDIT_ONLY = os.getenv("AUDIT_ONLY", "0").strip() == "1"
 # Default: prevent training just because a checkpoint is missing.
-EVAL_ONLY = os.getenv("EVAL_ONLY", "1").strip() == "1"
+EVAL_ONLY = os.getenv("EVAL_ONLY", "0").strip() == "1"
 
 def get_cpu_model():
     try:
