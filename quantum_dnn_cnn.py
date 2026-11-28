@@ -3275,7 +3275,7 @@ def save_metrics_summary(csv_path, dataset_name, model_name, n_qubits,
 
 def main():
     selected = [name.strip() for name in os.getenv(
-        "DATASETS", "MNIST,FashionMNIST,KMNIST,CIFAR100,TinyImageNet200"
+        "DATASETS", "MNIST,CIFAR10" # ,FashionMNIST,KMNIST,TinyImageNet200
     ).split(",") if name.strip()]
     invalid = [x for x in selected if x not in DATASET_CONFIGS]
     if invalid:
