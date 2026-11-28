@@ -173,7 +173,14 @@ AUDIT_ONLY = os.getenv("AUDIT_ONLY", "0").strip() == "1"
 # Default: prevent training just because a checkpoint is missing.
 EVAL_ONLY = os.getenv("EVAL_ONLY", "1").strip() == "1"
 
+def get_cpu_model():
+    try:
+        import cpuinfo
+        return cpuinfo.get_cpu_info().get("brand_raw", "Unknown")
+    except Exception:
+        return platform.processor() or "Unknown"
 
+CPU_MODEL_NAME = get_cpu_model()
 def make_stable_device_id():
     raw = f"{socket.gethostname()}-{platform.system()}-{platform.machine()}-{CPU_MODEL_NAME}"
     print(f"Generating device ID from: {raw}")
