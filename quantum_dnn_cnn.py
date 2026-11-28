@@ -52,7 +52,7 @@ TRAIN_SAMPLES = int(
 )
 
 TRAIN_EPOCHS = int(
-    os.getenv("TRAIN_EPOCHS", "10")
+    os.getenv("TRAIN_EPOCHS", "35")
 )
 
 TRAIN_BATCH_SIZE = int(
