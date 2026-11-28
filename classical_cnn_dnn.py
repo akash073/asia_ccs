@@ -240,32 +240,37 @@ DATASET_CONFIGS = {
         "checkpoint_prefix": "mnist", "channels": 1,
         "image_size": 28, "num_classes": 10,
     },
-    "FashionMNIST": {
-        "dataset_class": datasets.FashionMNIST,
-        "mean": (0.2860,), "std": (0.3530,),
-        "checkpoint_prefix": "fashionmnist", "channels": 1,
-        "image_size": 28, "num_classes": 10,
-    },
-    "KMNIST": {
-        "dataset_class": datasets.KMNIST,
-        "mean": (0.1918,), "std": (0.3483,),
-        "checkpoint_prefix": "kmnist", "channels": 1,
-        "image_size": 28, "num_classes": 10,
-    },
-    "CIFAR100": {
-        "dataset_class": datasets.CIFAR100,
-        "mean": (0.5071, 0.4867, 0.4408),
-        "std": (0.2675, 0.2565, 0.2761),
-        "checkpoint_prefix": "cifar100", "channels": 3,
-        "image_size": 32, "num_classes": 100,
-    },
-    "TinyImageNet200": {
-        "dataset_class": None,
-        "mean": (0.4802, 0.4481, 0.3975),
-        "std": (0.2302, 0.2265, 0.2262),
-        "checkpoint_prefix": "tinyimagenet200", "channels": 3,
-        "image_size": 64, "num_classes": 200,
-    },
+    # "FashionMNIST": {
+    #     "dataset_class": datasets.FashionMNIST,
+    #     "mean": (0.2860,), "std": (0.3530,),
+    #     "checkpoint_prefix": "fashionmnist", "channels": 1,
+    #     "image_size": 28, "num_classes": 10,
+    # },
+    # "KMNIST": {
+    #     "dataset_class": datasets.KMNIST,
+    #     "mean": (0.1918,), "std": (0.3483,),
+    #     "checkpoint_prefix": "kmnist", "channels": 1,
+    #     "image_size": 28, "num_classes": 10,
+    # },
+    "CIFAR10": {"dataset_class": datasets.CIFAR10,
+              "mean": (0.4914, 0.4822, 0.4465),
+              "std": (0.2470, 0.2435, 0.2616),
+              "checkpoint_prefix": "cifar10", "num_classes": 10,
+              "image_size": 32, "channels": 3},
+    # "CIFAR100": {
+    #     "dataset_class": datasets.CIFAR100,
+    #     "mean": (0.5071, 0.4867, 0.4408),
+    #     "std": (0.2675, 0.2565, 0.2761),
+    #     "checkpoint_prefix": "cifar100", "channels": 3,
+    #     "image_size": 32, "num_classes": 100,
+    # },
+    # "TinyImageNet200": {
+    #     "dataset_class": None,
+    #     "mean": (0.4802, 0.4481, 0.3975),
+    #     "std": (0.2302, 0.2265, 0.2262),
+    #     "checkpoint_prefix": "tinyimagenet200", "channels": 3,
+    #     "image_size": 64, "num_classes": 200,
+    # },
 }
 
 # =============================================================================
@@ -1061,7 +1066,7 @@ def backfill_model_metrics(file_path, model_name):
 # Train missing model checkpoints (training data only)
 # ============================================================
 
-TRAIN_EPOCHS = int(os.getenv("TRAIN_EPOCHS", "10"))
+TRAIN_EPOCHS = int(os.getenv("TRAIN_EPOCHS", "35"))
 TRAIN_BATCH_SIZE = int(os.getenv("TRAIN_BATCH_SIZE", "128"))
 TRAIN_LR = float(os.getenv("TRAIN_LR", "0.001"))
 TRAIN_WORKERS = int(os.getenv("TRAIN_WORKERS", "0"))
@@ -1300,7 +1305,7 @@ def collect_for_model(base_dataset, model_name, dataset_name="MNIST", mean=(0.13
 def main():
     # Set DATASETS=CIFAR100,TinyImageNet200 to run only the new datasets.
     names = [name.strip() for name in os.getenv(
-        "DATASETS", "MNIST,FashionMNIST,KMNIST,CIFAR100,TinyImageNet200"
+        "DATASETS", "MNIST,CIFAR10" # FashionMNIST,KMNIST,CIFAR100,TinyImageNet200
     ).split(",") if name.strip()]
     invalid = [name for name in names if name not in DATASET_CONFIGS]
     if invalid:
