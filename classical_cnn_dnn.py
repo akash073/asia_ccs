@@ -234,29 +234,29 @@ class TinyImageNetValidation(torch.utils.data.Dataset):
         return image, label
 
 DATASET_CONFIGS = {
-    "MNIST": {
-        "dataset_class": datasets.MNIST,
-        "mean": (0.1307,), "std": (0.3081,),
-        "checkpoint_prefix": "mnist", "channels": 1,
-        "image_size": 28, "num_classes": 10,
-    },
-    # "FashionMNIST": {
-    #     "dataset_class": datasets.FashionMNIST,
-    #     "mean": (0.2860,), "std": (0.3530,),
-    #     "checkpoint_prefix": "fashionmnist", "channels": 1,
+    # "MNIST": {
+    #     "dataset_class": datasets.MNIST,
+    #     "mean": (0.1307,), "std": (0.3081,),
+    #     "checkpoint_prefix": "mnist", "channels": 1,
     #     "image_size": 28, "num_classes": 10,
     # },
+    "FashionMNIST": {
+        "dataset_class": datasets.FashionMNIST,
+        "mean": (0.2860,), "std": (0.3530,),
+        "checkpoint_prefix": "fashionmnist", "channels": 1,
+        "image_size": 28, "num_classes": 10,
+    },
     # "KMNIST": {
     #     "dataset_class": datasets.KMNIST,
     #     "mean": (0.1918,), "std": (0.3483,),
     #     "checkpoint_prefix": "kmnist", "channels": 1,
     #     "image_size": 28, "num_classes": 10,
     # },
-    "CIFAR10": {"dataset_class": datasets.CIFAR10,
-              "mean": (0.4914, 0.4822, 0.4465),
-              "std": (0.2470, 0.2435, 0.2616),
-              "checkpoint_prefix": "cifar10", "num_classes": 10,
-              "image_size": 32, "channels": 3},
+    # "CIFAR10": {"dataset_class": datasets.CIFAR10,
+    #           "mean": (0.4914, 0.4822, 0.4465),
+    #           "std": (0.2470, 0.2435, 0.2616),
+    #           "checkpoint_prefix": "cifar10", "num_classes": 10,
+    #           "image_size": 32, "channels": 3},
     # "CIFAR100": {
     #     "dataset_class": datasets.CIFAR100,
     #     "mean": (0.5071, 0.4867, 0.4408),
@@ -1305,7 +1305,7 @@ def collect_for_model(base_dataset, model_name, dataset_name="MNIST", mean=(0.13
 def main():
     # Set DATASETS=CIFAR100,TinyImageNet200 to run only the new datasets.
     names = [name.strip() for name in os.getenv(
-        "DATASETS", "MNIST,CIFAR10" # FashionMNIST,KMNIST,CIFAR100,TinyImageNet200
+        "DATASETS", "FashionMNIST" # MNIST,CIFAR10,KMNIST,CIFAR100,TinyImageNet200
     ).split(",") if name.strip()]
     invalid = [name for name in names if name not in DATASET_CONFIGS]
     if invalid:
