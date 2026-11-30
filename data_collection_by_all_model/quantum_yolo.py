@@ -1739,6 +1739,14 @@ def telemetry_output_path(checkpoint_path, dataset_key):
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             h.update(block)
     signature = h.hexdigest()[:12]
+
+    # # Create dataset-specific folder
+    # dataset_folder = DEVICE_LOG_DIR / dataset_key
+    # dataset_folder.mkdir(parents=True, exist_ok=True)
+    # return dataset_folder / (
+    #     f"hybrid_quantum_yolo_{dataset_key}_{QUBITS}q_{IMAGE_SIZE}px_"
+    #     f"checkpoint{signature}_test_telemetry.csv"
+    # )
     return DEVICE_LOG_DIR / (
         f"hybrid_quantum_yolo_{dataset_key}_{QUBITS}q_{IMAGE_SIZE}px_"
         f"checkpoint{signature}_test_telemetry.csv"

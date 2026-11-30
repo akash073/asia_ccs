@@ -87,7 +87,7 @@ else:
 DATA_ROOT = Path(os.getenv("DATA_ROOT", "../data"))
 CHECKPOINT_ROOT = Path(os.getenv("CHECKPOINT_ROOT", "."))
 TINY_IMAGENET_ROOT = Path(os.getenv("TINY_IMAGENET_ROOT", str(DATA_ROOT / "tiny-imagenet-200")))
-DATASETS = [x.strip() for x in os.getenv("DATASETS", "MNIST,CIFAR10").split(",") if x.strip()] # FashionMNIST,KMNIST,CIFAR100,TinyImageNet200
+DATASETS = [x.strip() for x in os.getenv("DATASETS", "MNIST").split(",") if x.strip()] # CIFAR10,FashionMNIST,KMNIST,CIFAR100,TinyImageNet200
 TRAIN_EPOCHS = int(os.getenv("TRAIN_EPOCHS", "35"))
 TRAIN_BATCH_SIZE = int(os.getenv("TRAIN_BATCH_SIZE", "64"))
 TRAIN_IMGSZ = int(os.getenv("TRAIN_IMGSZ", "64"))
@@ -2251,10 +2251,10 @@ def main():
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
-    if summaries:
-        summary_path = DEVICE_LOG_DIR / "yolo26n_classification_summary.csv"
-        pd.DataFrame(summaries).to_csv(summary_path, index=False)
-        print(f"Summary saved: {summary_path}")
+    # if summaries:
+    #     summary_path = DEVICE_LOG_DIR / "yolo26n_classification_summary.csv"
+    #     pd.DataFrame(summaries).to_csv(summary_path, index=False)
+    #     print(f"Summary saved: {summary_path}")
     print("\nAll selected YOLO classification tests complete")
 
 

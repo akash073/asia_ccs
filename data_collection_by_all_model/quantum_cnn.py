@@ -194,7 +194,7 @@ DEVICE_LOG_DIR = OUTPUT_ROOT / f"{DEVICE_SHORT}"
 DEVICE_LOG_DIR.mkdir(exist_ok=True)
 
 
-SUMMARY_PATH = DEVICE_LOG_DIR / "quantum_classification_metrics_summary.csv"
+#SUMMARY_PATH = DEVICE_LOG_DIR / "quantum_classification_metrics_summary.csv"
 
 class TinyImageNetValidation(torch.utils.data.Dataset):
     """Strict Tiny ImageNet validation loader; fail on incomplete datasets."""
@@ -3250,22 +3250,18 @@ def save_metrics_summary(csv_path, dataset_name, model_name, n_qubits,
         "f1_macro": f1_score(y_true, y_pred, labels=list(range(n_classes)), average="macro", zero_division=0),
         "checkpoint_path": str(checkpoint_path), "telemetry_csv": str(csv_path),
     }
-    if SUMMARY_PATH.exists():
-        all_results = pd.read_csv(SUMMARY_PATH)
-        all_results = all_results.loc[~((all_results["checkpoint_path"] == str(checkpoint_path)) &
-                                        (all_results["test_samples"] == expected_count))]
-    else:
-        all_results = pd.DataFrame()
+    
+    all_results = pd.DataFrame()
     all_results = pd.concat([all_results, pd.DataFrame([result])], ignore_index=True)
     order = {x: i for i, x in enumerate(["TinyImageNet200", "CIFAR100", "KMNIST", "FashionMNIST", "MNIST"])}
     all_results["_order"] = all_results["dataset"].map(order)
     all_results = all_results.sort_values(["_order", "model_type", "n_qubits"], ascending=[True, True, False]).drop(columns="_order")
-    tmp = SUMMARY_PATH.with_suffix(".tmp")
-    all_results.to_csv(tmp, index=False)
-    os.replace(tmp, SUMMARY_PATH)
-    print(f"Held-out test: {dataset_name} / {model_name} / {n_qubits}q: "
-          f"{result['accuracy']:.2%} accuracy, {result['balanced_accuracy']:.2%} balanced; "
-          f"saved to {SUMMARY_PATH}")
+    # tmp = SUMMARY_PATH.with_suffix(".tmp")
+    # all_results.to_csv(tmp, index=False)
+    # os.replace(tmp, SUMMARY_PATH)
+    # print(f"Held-out test: {dataset_name} / {model_name} / {n_qubits}q: "
+    #       f"{result['accuracy']:.2%} accuracy, {result['balanced_accuracy']:.2%} balanced; "
+    #       f"saved to {SUMMARY_PATH}")
     return result
 
 
