@@ -6,3 +6,4 @@ analysis/**/*
 analysis
 data_collection_by_all_model/test_results/codecarbon
 data_collection_by_all_model/test_results/**/*
+data_collection_by_all_model/evaluation_results/**/*
