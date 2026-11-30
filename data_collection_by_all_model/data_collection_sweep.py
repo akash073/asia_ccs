@@ -19,10 +19,10 @@ print(os.environ.get("MISSING", "default"))
 
 
 
-#subprocess.run([sys.executable, "classical_cnn.py"], check=True)
-#subprocess.run([sys.executable, "classical_yolo.py"], check=True)
+subprocess.run([sys.executable, "classical_cnn.py"], check=True)
+subprocess.run([sys.executable, "classical_yolo.py"], check=True)
 
-#subprocess.run([sys.executable, "quantum_cnn.py"], check=True)
+subprocess.run([sys.executable, "quantum_cnn.py"], check=True)
 subprocess.run([sys.executable, "quantum_yolo.py"], check=True)
 
 
