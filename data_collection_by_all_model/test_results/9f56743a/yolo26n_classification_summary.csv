@@ -1,3 +1,0 @@
-dataset,model,accuracy,precision_weighted,recall_weighted,f1_weighted
-MNIST,YOLO26n-CLS,1.0,1.0,1.0,1.0
-CIFAR10,YOLO26n-CLS,0.6666666666666666,1.0,0.6666666666666666,0.7777777777777777
