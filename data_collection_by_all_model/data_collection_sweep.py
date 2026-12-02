@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 
-os.environ["NUM_TEST_SAMPLES"] = "3" #000
+os.environ["NUM_TEST_SAMPLES"] = "1000" #000
 os.environ["OTHER_VAR"] = "123"      # values must be strings
 
 print(os.environ["NUM_TEST_SAMPLES"])          # value
