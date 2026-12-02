@@ -150,19 +150,19 @@ DATASET_CONFIGS = {
               "mean": (0.1307,), "std": (0.3081,),
               "checkpoint_prefix": "mnist", "num_classes": 10,
               "image_size": 28, "channels": 1},
-    # "FashionMNIST": {"dataset_class": datasets.FashionMNIST,
-    #           "mean": (0.2860,), "std": (0.3530,),
-    #           "checkpoint_prefix": "fashionmnist", "num_classes": 10,
-    #           "image_size": 28, "channels": 1},
+    "FashionMNIST": {"dataset_class": datasets.FashionMNIST,
+              "mean": (0.2860,), "std": (0.3530,),
+              "checkpoint_prefix": "fashionmnist", "num_classes": 10,
+              "image_size": 28, "channels": 1},
     # "KMNIST": {"dataset_class": datasets.KMNIST,
     #           "mean": (0.1918,), "std": (0.3483,),
     #           "checkpoint_prefix": "kmnist", "num_classes": 10,
     #           "image_size": 28, "channels": 1},
-    # "CIFAR10": {"dataset_class": datasets.CIFAR10,
-    #           "mean": (0.4914, 0.4822, 0.4465),
-    #           "std": (0.2470, 0.2435, 0.2616),
-    #           "checkpoint_prefix": "cifar10", "num_classes": 10,
-    #           "image_size": 32, "channels": 3},
+    "CIFAR10": {"dataset_class": datasets.CIFAR10,
+              "mean": (0.4914, 0.4822, 0.4465),
+              "std": (0.2470, 0.2435, 0.2616),
+              "checkpoint_prefix": "cifar10", "num_classes": 10,
+              "image_size": 32, "channels": 3},
 }
 
 # A new checkpoint filename prevents loading weights learned with the original
@@ -3271,7 +3271,7 @@ def save_metrics_summary(csv_path, dataset_name, model_name, n_qubits,
 
 def main():
     selected = [name.strip() for name in os.getenv(
-        "DATASETS", "MNIST" # CIFAR10,FashionMNIST,KMNIST,TinyImageNet200
+        "DATASETS", "MNIST, FashionMNIST, CIFAR10" # CIFAR10,,KMNIST,TinyImageNet200
     ).split(",") if name.strip()]
     invalid = [x for x in selected if x not in DATASET_CONFIGS]
     if invalid:

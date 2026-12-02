@@ -30,7 +30,7 @@ from ultralytics import YOLO
 
 
 DATASETS = [name.strip() for name in os.getenv(
-    "DATASETS", "MNIST,FashionMNIST,CIFAR10"
+    "DATASETS", "MNIST, FashionMNIST, CIFAR10"
 ).split(",") if name.strip()]
 DATASET_CONFIGS = {
     "MNIST": (datasets.MNIST, "mnist"),
@@ -2111,8 +2111,10 @@ def main():
           f"telemetry columns={len(REFERENCE_COLUMNS)}")
     print(f"Selected datasets: {DATASETS}; samples per dataset: {NUM_TEST_SAMPLES}")
     for dataset_name in DATASETS:
+        print(f"\n{'='*65}\nSTART {dataset_name}\n{'='*65}")
         dataset_class, dataset_key = DATASET_CONFIGS[dataset_name]
         checkpoint_path = checkpoint_path_for(dataset_name)
+        print(f"Checkpoint path: {checkpoint_path.resolve()}")
         if not checkpoint_path.is_file():
             print(f"[SKIP] {dataset_name}: trained checkpoint not found: "
                   f"{checkpoint_path.resolve()}; NO TRAINING")

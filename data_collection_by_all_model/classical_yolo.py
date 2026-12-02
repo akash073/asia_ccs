@@ -87,7 +87,7 @@ else:
 DATA_ROOT = Path(os.getenv("DATA_ROOT", "../data"))
 CHECKPOINT_ROOT = Path(os.getenv("CHECKPOINT_ROOT", "."))
 TINY_IMAGENET_ROOT = Path(os.getenv("TINY_IMAGENET_ROOT", str(DATA_ROOT / "tiny-imagenet-200")))
-DATASETS = [x.strip() for x in os.getenv("DATASETS", "MNIST").split(",") if x.strip()] # CIFAR10,FashionMNIST,KMNIST,CIFAR100,TinyImageNet200
+DATASETS = [x.strip() for x in os.getenv("DATASETS", "MNIST, FashionMNIST, CIFAR10").split(",") if x.strip()] # CIFAR10,,KMNIST,CIFAR100,TinyImageNet200
 TRAIN_EPOCHS = int(os.getenv("TRAIN_EPOCHS", "35"))
 TRAIN_BATCH_SIZE = int(os.getenv("TRAIN_BATCH_SIZE", "64"))
 TRAIN_IMGSZ = int(os.getenv("TRAIN_IMGSZ", "64"))
@@ -108,7 +108,7 @@ OUTPUT_ROOT.mkdir(
 # ============================================================
 DATASET_CONFIGS = {
     "MNIST": {"dataset_class": datasets.MNIST, "key": "mnist", "num_classes": 10, "image_size": 28},
-    # "FashionMNIST": {"dataset_class": datasets.FashionMNIST, "key": "fashionmnist", "num_classes": 10, "image_size": 28},
+    "FashionMNIST": {"dataset_class": datasets.FashionMNIST, "key": "fashionmnist", "num_classes": 10, "image_size": 28},
     # "KMNIST": {"dataset_class": datasets.KMNIST, "key": "kmnist", "num_classes": 10, "image_size": 28},
      "CIFAR10": {"dataset_class": datasets.CIFAR10, "key": "cifar10", "num_classes": 10, "image_size": 32},
     #"CIFAR100": {"dataset_class": datasets.CIFAR100, "key": "cifar100", "num_classes": 100, "image_size": 32},
